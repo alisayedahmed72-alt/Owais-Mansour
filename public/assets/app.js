@@ -19,16 +19,7 @@
         tiktok: "https://www.tiktok.com/@OwaisMansourOfficial",
         instagram: "https://www.instagram.com/OwaisMansourOfficial",
         facebook: "https://www.facebook.com/OwaisMansourOfficial",
-        // placeholder messages: replace with a list approved by the Sheikh's team after scholarly review
-        dailyMessages: [
-          "اللهم بارك لنا في يومنا وأصلح لنا شأننا كله",
-          "نسأل الله أن يجعل جمعتنا خيرًا وبركة",
-          "اللهم اجعل القرآن ربيع قلوبنا",
-          "نسأل الله لنا ولكم الهداية والتوفيق",
-          "اللهم اغفر لنا ولوالدينا وللمسلمين",
-          "نسأل الله أن يتقبل منا ومنكم صالح الأعمال",
-          "اللهم ارزقنا علمًا نافعًا وعملًا صالحًا"
-        ],
+        // daily welcome messages are loaded from /assets/daily-messages.js
         videos: [
           {"id":"u_qLCQKB1Eo","title":"من خرج من رحمة الله فهو شقي","date":"2026-12-15"},
           {"id":"kCeHqvEbbOw","title":"لماذا احتجز الله رحمته؟","date":"2026-12-14"},
@@ -605,13 +596,13 @@
           const title = (cfg && cfg.title) || (idx === 1 ? "فتح المبدي شرح مختصر الزبيدي" : (idx === 2 || idx === 7) ? "تكملة المجموع شرح المهذب" : (idx === 3 || idx === 6) ? "اختلاف علماء الأمصار في أحكام شرائع الإسلام" : idx === 4 ? "إثارة الحجون لزيارة الحجون" : idx === 5 ? "التاريخ .. المظفري" : `عنوان الكتاب ${idx + 1}`);
           const DEFAULT_BOOK_OVERVIEWS = {
             1: "يُعد كتاب «الزواجر عن اقتراف الكبائر» للإمام شهاب الدين أحمد بن محمد بن علي بن حجر الهيتمي (ت 974هـ) من أبرز وأوسع المصنفات الفقهية والتربوية في بيان الذنوب الكبيرة والتحذير من الوقوع فيها، وبيان مراتبها وأحكامها في ضوء الشريعة الإسلامية.",
-            2: "كتاب «فتح المبدي بشرح مختصر الزبيدي» للإمام عبد الله بن حجازي الشرقاوي الشافعي الأزهري (ت 1227هـ / 1812م)، شيخ الأزهر الأسبق. هو شرح موجز وافٍ لكتاب «التجريد الصريح لأحاديث الجامع الصحيح» (مختصر الزبيدي) للإمام زين الدين أحمد الزبيدي (ت 893هـ)، يعتني ببيان غريب الألفاظ واستنباط الأحكام الفقهية والفوائد الحديثية والتربوية بالاعتماد على أمهات شروح صحيح البخاري كـ«فتح الباري» و«إرشاد الساري».",
-            3: "«تكملة المجموع شرح المهذب» هي الحلقة المتممة لموسوعة الفقه الشافعي الكبرى «المجموع شرح المهذب» للإمام النووي، بعد توقفه عند باب الربا وتوقف الإمام تقي الدين السبكي (ت 756هـ) أثناء كتاب التفليس. أتمّها الشيخ محمد نجيب المطيعي (ت 1407هـ / 1987م) سائرًا على منهج النووي في عرض الأدلة ومقارنة المذاهب، مع معالجة نوازل المعاملات المالية المعاصرة.",
-            4: "كتاب «اختلاف علماء الأمصار في أحكام شرائع الإسلام» (المعروف بـ«اختلاف الفقهاء») للإمام أبي جعفر محمد بن جرير الطبري (ت 310هـ). يُعد من أقدم وأهم مصنفات الفقه المقارن، إذ يجمع آراء كبار فقهاء الأمصار — ومنهم أبو حنيفة وصاحباه ومالك والشافعي والثوري والأوزاعي وأبو ثور — ويعرض مواطن الاتفاق والاختلاف بينهم، وقد فُقد جُلّه وطُبعت أجزاؤه الباقية حديثًا.",
-            5: "رسالة تاريخية وتراجمية للإمام مجد الدين أبي طاهر محمد بن يعقوب الفيروزآبادي (ت 817هـ)، صاحب «القاموس المحيط». تتناول مقبرة الحجون بمكة المكرمة (مقبرة المعلاة) ومن دُفن فيها من الصحابة والتابعين والأعلام، وتبيّن أحكام وآداب زيارة القبور وما ورد فيها من الأحاديث والآثار، مع خاتمة في إيضاح بعض الألفاظ اللغوية.",
-            6: "كتاب «التاريخ المظفري» للقاضي المؤرخ شهاب الدين إبراهيم بن عبد الله بن أبي الدم الحموي الشافعي (583–642هـ). يعرض تاريخًا إسلاميًا متسلسلًا حسب السنين بدءًا من السيرة النبوية والغزوات ثم الخلافة الراشدة والأموية وبدايات العصر العباسي، مع العناية بالأحداث السياسية والفتوح وتراجم أبرز الشخصيات والوفيات.",
-            7: "كتاب «اختلاف علماء الأمصار في أحكام شرائع الإسلام» (المعروف بـ«اختلاف الفقهاء») للإمام أبي جعفر محمد بن جرير الطبري (ت 310هـ). يُعد من أقدم وأهم مصنفات الفقه المقارن، إذ يجمع آراء كبار فقهاء الأمصار — ومنهم أبو حنيفة وصاحباه ومالك والشافعي والثوري والأوزاعي وأبو ثور — ويعرض مواطن الاتفاق والاختلاف بينهم، وقد فُقد جُلّه وطُبعت أجزاؤه الباقية حديثًا.",
-            8: "«تكملة المجموع شرح المهذب» هي الحلقة المتممة لموسوعة الفقه الشافعي الكبرى «المجموع شرح المهذب» للإمام النووي، بعد توقفه عند باب الربا وتوقف الإمام تقي الدين السبكي (ت 756هـ) أثناء كتاب التفليس. أتمّها الشيخ محمد نجيب المطيعي (ت 1407هـ / 1987م) سائرًا على منهج النووي في عرض الأدلة ومقارنة المذاهب، مع معالجة نوازل المعاملات المالية المعاصرة."
+            2: "كتاب «فتح المبدي بشرح مختصر الزبيدي» للإمام عبد الله بن حجازي الشرقاوي الشافعي الأزهري (ت 1227هـ / 1812م)، شيخ الأزهر الأسبق. هو شرح موجز وافٍ لكتاب «التجريد الصريح لأحاديث الجامع الصحيح» (مختصر الزبيدي) للإمام زين الدين أحمد الزبيدي (ت 893هـ)، يعتني ببيان غريب الألفاظ واستنباط الأحكام الفقهية والفوائد الحديثية والتربوية بالاعتماد على أمهات شروح صحيح البخاري كـ«فتح الباري» و«إرشاد الساري».\n\nيمتاز الشرح بوضوح العبارة وتيسير المعنى لطلبة العلم والقارئين، إذ يربط بين لفظ الحديث ومقاصده العملية، ويُنبّه على لطائف التراجم والمناسبات بين الأبواب، مع تحرير المواضع المشكلة وتوضيح وجوه الاستدلال عند الفقهاء.\n\nكما يجمع الكتاب بين دقة النقل واختصار المبنى، فجاء مرجعًا نافعًا لمن يروم قراءة مختصر صحيح البخاري قراءةً فاهمةً متأنيةً تعين على التدبر والعمل بالسنة النبوية.",
+            3: "«تكملة المجموع شرح المهذب» هي الحلقة المتممة لموسوعة الفقه الشافعي الكبرى «المجموع شرح المهذب» للإمام النووي، بعد توقفه عند باب الربا وتوقف الإمام تقي الدين السبكي (ت 756هـ) أثناء كتاب التفليس. أتمّها الشيخ محمد نجيب المطيعي (ت 1407هـ / 1987م) سائرًا على منهج النووي في عرض الأدلة ومقارنة المذاهب، مع معالجة نوازل المعاملات المالية المعاصرة.\n\nوتتناول التكملة طائفةً واسعةً من أبواب الفقه في المعاملات والأنكحة والجنايات والحدود والقضاء، مع بسط أقوال الفقهاء وتحرير مذاهب الأئمة الأربعة وغيرهم، وبيان وجه الراجح من خلال الاستدلال بالكتاب والسنة وأقوال الصحابة والتابعين.\n\nوقد حظيت هذه الموسوعة بعناية خاصة من الباحثين والفقهاء المعاصرين لما جمعته من التحرير الفقهي المتأصل والربط الواعي بين النصوص التراثية والمستجدات العملية.",
+            4: "كتاب «اختلاف علماء الأمصار في أحكام شرائع الإسلام» (المعروف بـ«اختلاف الفقهاء») للإمام أبي جعفر محمد بن جرير الطبري (ت 310هـ). يُعد من أقدم وأهم مصنفات الفقه المقارن، إذ يجمع آراء كبار فقهاء الأمصار — ومنهم أبو حنيفة وصاحباه ومالك والشافعي والثوري والأوزاعي وأبو ثور — ويعرض مواطن الاتفاق والاختلاف بينهم، وقد فُقد جُلّه وطُبعت أجزاؤه الباقية حديثًا.\n\nيعتمد الإمام الطبري في كتابه منهجًا علميًا دقيقًا يقوم على حكاية المذاهب بعبارة منصفة متوازنة، وبيان وجوه الاختلاف في الفروع الفقهية دون تعصب، مما يجعله مصدرًا أصيلًا لتوثيق آراء أئمة القرن الثاني والثالث الهجريين.\n\nوتبرز قيمة الكتاب للمتخصصين والدارسين في كونه يفتح نافذةً تاريخيةً موثوقةً على تطور الفقه الإسلامي في الأمصار الكبرى، ومناهج الاستدلال التي نشأت عليها المدارس الفقهية.",
+            5: "رسالة تاريخية وتراجمية للإمام مجد الدين أبي طاهر محمد بن يعقوب الفيروزآبادي (ت 817هـ)، صاحب «القاموس المحيط». تتناول مقبرة الحجون بمكة المكرمة (مقبرة المعلاة) ومن دُفن فيها من الصحابة والتابعين والأعلام، وتبيّن أحكام وآداب زيارة القبور وما ورد فيها من الأحاديث والآثار، مع خاتمة في إيضاح بعض الألفاظ اللغوية.\n\nوقد جمع المصنّف مادةً نفيسةً تجمع بين التوثيق التاريخي والملاحظة الحديثية والضبط اللغوي، فرتّب الأسماء والمنازل بصورة موجزة تعين الزائر والباحث على معرفة معالم هذا الموضع المبارك وتاريخه.\n\nوتأتي أهمية الرسالة في جمعها بين صغر الحجم وغزارة الفائدة، إذ تقدّم خلاصةً محررةً يسهل الاطلاع عليها والرجوع إليها في باب السير والأخبار والآداب الشرعية.",
+            6: "كتاب «التاريخ المظفري» للقاضي المؤرخ شهاب الدين إبراهيم بن عبد الله بن أبي الدم الحموي الشافعي (583–642هـ). يعرض تاريخًا إسلاميًا متسلسلًا حسب السنين بدءًا من السيرة النبوية والغزوات ثم الخلافة الراشدة والأموية وبدايات العصر العباسي، مع العناية بالأحداث السياسية والفتوح وتراجم أبرز الشخصيات والوفيات.\n\nيتسم أسلوب المؤلف بالاقتصاد في العبارة وحسن الترتيب الزمني، فيضع القارئ أمام لوحة تاريخية مترابطة تعينه على تتبّع مسار الدول الإسلامية وتحولاتها الكبرى من غير إطالة مملة أو إخلال بالمعلومات الأساسية.\n\nكما يفيد الكتاب الباحثين في التراجم والتاريخ المقارن لما يورده من أخبار معاصرة وملاحظات دقيقة حول أعلام الفقه والسياسة والأدب في القرون الأولى.",
+            7: "كتاب «اختلاف علماء الأمصار في أحكام شرائع الإسلام» (المعروف بـ«اختلاف الفقهاء») للإمام أبي جعفر محمد بن جرير الطبري (ت 310هـ). يُعد من أقدم وأهم مصنفات الفقه المقارن، إذ يجمع آراء كبار فقهاء الأمصار — ومنهم أبو حنيفة وصاحباه ومالك والشافعي والثوري والأوزاعي وأبو ثور — ويعرض مواطن الاتفاق والاختلاف بينهم، وقد فُقد جُلّه وطُبعت أجزاؤه الباقية حديثًا.\n\nيعتمد الإمام الطبري في كتابه منهجًا علميًا دقيقًا يقوم على حكاية المذاهب بعبارة منصفة متوازنة، وبيان وجوه الاختلاف في الفروع الفقهية دون تعصب، مما يجعله مصدرًا أصيلًا لتوثيق آراء أئمة القرن الثاني والثالث الهجريين.\n\nوتبرز قيمة الكتاب للمتخصصين والدارسين في كونه يفتح نافذةً تاريخيةً موثوقةً على تطور الفقه الإسلامي في الأمصار الكبرى، ومناهج الاستدلال التي نشأت عليها المدارس الفقهية.",
+            8: "«تكملة المجموع شرح المهذب» هي الحلقة المتممة لموسوعة الفقه الشافعي الكبرى «المجموع شرح المهذب» للإمام النووي، بعد توقفه عند باب الربا وتوقف الإمام تقي الدين السبكي (ت 756هـ) أثناء كتاب التفليس. أتمّها الشيخ محمد نجيب المطيعي (ت 1407هـ / 1987م) سائرًا على منهج النووي في عرض الأدلة ومقارنة المذاهب، مع معالجة نوازل المعاملات المالية المعاصرة.\n\nوتتناول التكملة طائفةً واسعةً من أبواب الفقه في المعاملات والأنكحة والجنايات والحدود والقضاء، مع بسط أقوال الفقهاء وتحرير مذاهب الأئمة الأربعة وغيرهم، وبيان وجه الراجح من خلال الاستدلال بالكتاب والسنة وأقوال الصحابة والتابعين.\n\nوقد حظيت هذه الموسوعة بعناية خاصة من الباحثين والفقهاء المعاصرين لما جمعته من التحرير الفقهي المتأصل والربط الواعي بين النصوص التراثية والمستجدات العملية."
           };
           const DEFAULT_BOOK_META = {"2":{"author":"الإمام عبد الله بن حجازي الشرقاوي (ت 1227هـ)","publisher":"دار المنهاج","edition":"الأولى","year":"1443هـ – 2022م","pages":"3856 صفحة (6 مجلدات)"},"3":{"author":"الشيخ محمد نجيب المطيعي (ت 1407هـ)","publisher":"دار الفكر","edition":"مصورة كاملة","year":"—","pages":"20 مجلدًا (الموسوعة كاملة)"},"4":{"author":"الإمام محمد بن جرير الطبري (ت 310هـ)","publisher":"دار عطاءات العلم","edition":"الأولى","year":"1445هـ – 2023م","pages":"1421 صفحة (3 مجلدات)"},"5":{"author":"الإمام مجد الدين الفيروزآبادي (ت 817هـ)","publisher":"مطبعة الترقي الماجدية","edition":"الأولى","year":"1332هـ","pages":"32 صفحة"},"6":{"author":"القاضي إبراهيم بن أبي الدم الحموي (ت 642هـ)","publisher":"دار اللؤلؤة","edition":"الأولى","year":"2018م","pages":"4 أجزاء"},"7":{"author":"الإمام محمد بن جرير الطبري (ت 310هـ)","publisher":"دار عطاءات العلم","edition":"الأولى","year":"1445هـ – 2023م","pages":"1421 صفحة (3 مجلدات)"},"8":{"author":"الشيخ محمد نجيب المطيعي (ت 1407هـ)","publisher":"دار الفكر","edition":"مصورة كاملة","year":"—","pages":"20 مجلدًا (الموسوعة كاملة)"}};
           const metaFallback = DEFAULT_BOOK_META[bookId] || {};
@@ -1282,39 +1273,235 @@
         return 0;
       }
 
-      function setDailyMessage() {
-        const el = document.getElementById("daily-message");
-        const grp = document.getElementById("daily-msg-group");
-        const dot = document.getElementById("topbar-dot");
-        if (!el) return;
-        const messages = Array.isArray(CONFIG.dailyMessages) ? CONFIG.dailyMessages.filter(Boolean) : [];
-        if (!messages.length) {
-          if (grp) grp.style.display = "none";
-          if (dot) dot.style.display = "none";
-          return;
-        }
-        const index = Math.floor(Date.now() / 86400000) % messages.length;
-        el.textContent = messages[index];
+      function copyDailyText(text) {
+        return new Promise((resolve) => {
+          const fallbackCopy = () => {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = text;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              ta.style.insetInlineStart = "-9999px";
+              document.body.appendChild(ta);
+              ta.select();
+              const ok = document.execCommand("copy");
+              document.body.removeChild(ta);
+              resolve(Boolean(ok));
+            } catch {
+              resolve(false);
+            }
+          };
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+              navigator.clipboard.writeText(text).then(() => resolve(true), fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          } catch {
+            fallbackCopy();
+          }
+        });
       }
 
-      function setHijriDate() {
-        const el = document.getElementById("hijri-date");
-        const grp = document.getElementById("hijri-group");
-        const dot = document.getElementById("topbar-dot");
-        if (!el) return;
+      function formatDailyHijriDate() {
         try {
-          const rawFormatted = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
-            weekday: "long",
+          const formatted = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
             day: "numeric",
             month: "long",
             year: "numeric"
           }).format(new Date()).trim();
-          const formatted = rawFormatted.endsWith("هـ") ? rawFormatted : rawFormatted + " هـ";
-          el.textContent = formatted;
+          return formatted || "";
         } catch {
-          if (grp) grp.style.display = "none";
-          if (dot) dot.style.display = "none";
+          return "";
         }
+      }
+
+      function initDailyMessageModal() {
+        try {
+          const SESSION_KEY = "owais_daily_msg_shown_session";
+          const LAST_ID_KEY = "owais_daily_msg_last_id";
+
+          let alreadyShown = false;
+          try {
+            alreadyShown = window.sessionStorage && window.sessionStorage.getItem(SESSION_KEY) === "1";
+          } catch {}
+          if (alreadyShown) return;
+
+          const rawList = Array.isArray(window.DAILY_MESSAGES) ? window.DAILY_MESSAGES : [];
+          const messages = rawList.filter((m) => m && typeof m.text === "string" && m.text.trim().length > 0);
+          if (!messages.length) return;
+
+          let lastId = null;
+          try {
+            const stored = window.localStorage && window.localStorage.getItem(LAST_ID_KEY);
+            if (stored !== null && stored !== "") lastId = String(stored);
+          } catch {}
+
+          const candidates = messages.length > 1 && lastId !== null
+            ? messages.filter((m) => String(m.id) !== lastId)
+            : messages;
+          const pool = candidates.length ? candidates : messages;
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          if (!chosen) return;
+
+          const openDelay = 800;
+          window.setTimeout(() => {
+            try {
+              if (document.getElementById("daily-msg-modal")) return;
+
+              const sourceText = chosen.source ? String(chosen.source).trim() : "";
+              const hijriText = formatDailyHijriDate();
+              const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              const previouslyFocused = document.activeElement;
+
+              const crescentStarSvg = `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M30.5 34.5A12.5 12.5 0 1 1 21 12.75a10 10 0 0 0 9.5 21.75Z" fill="currentColor"/><path d="M33.5 13.5l1.35 3.05 3.3.3-2.5 2.18.75 3.22-2.9-1.7-2.9 1.7.75-3.22-2.5-2.18 3.3-.3 1.35-3.05Z" fill="currentColor"/></svg>`;
+              const copySvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+              const shareSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`;
+              const closeSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+
+              const backdrop = document.createElement("div");
+              backdrop.className = "dm-backdrop";
+              backdrop.id = "daily-msg-modal";
+              backdrop.innerHTML = `
+                <div class="dm-card" role="dialog" aria-modal="true" aria-labelledby="daily-modal-type" aria-describedby="daily-modal-text">
+                  <div class="dm-arch">
+                    <span class="dm-emblem" aria-hidden="true">${crescentStarSvg}</span>
+                    <button type="button" class="dm-close" id="dm-close-btn" aria-label="إغلاق">${closeSvg}</button>
+                  </div>
+                  <div class="dm-body">
+                    <p class="dm-type" id="daily-modal-type">${escHtml(chosen.type || "")}</p>
+                    ${renderSectionDivider("dm-divider")}
+                    <p class="dm-text" id="daily-modal-text">${escHtml(chosen.text)}</p>
+                    ${sourceText ? `<p class="dm-source">${escHtml(sourceText)}</p>` : ""}
+                    ${hijriText ? `<div class="dm-date">${ICONS.calendar}<span>${escHtml(hijriText)}</span></div>` : ""}
+                    <div class="dm-actions">
+                      <button type="button" class="dm-btn-primary" id="dm-amen-btn">آمين</button>
+                      <div class="dm-secondary-btns">
+                        <button type="button" class="dm-icon-btn" id="dm-copy-btn" aria-label="نسخ الرسالة" title="نسخ">${copySvg}</button>
+                        <button type="button" class="dm-icon-btn" id="dm-share-btn" aria-label="مشاركة الرسالة" title="مشاركة">${shareSvg}</button>
+                      </div>
+                    </div>
+                    <div class="dm-footer">د. أويس منصور</div>
+                  </div>
+                </div>`;
+
+              document.body.appendChild(backdrop);
+
+              try {
+                if (window.sessionStorage) window.sessionStorage.setItem(SESSION_KEY, "1");
+              } catch {}
+              try {
+                if (window.localStorage) window.localStorage.setItem(LAST_ID_KEY, String(chosen.id));
+              } catch {}
+
+              const prevOverflow = document.body.style.overflow;
+              const prevPaddingRight = document.body.style.paddingRight;
+              const scrollbarW = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+              document.body.style.overflow = "hidden";
+              if (scrollbarW > 0) {
+                document.body.style.paddingRight = `${scrollbarW}px`;
+              }
+
+              const amenBtn = backdrop.querySelector("#dm-amen-btn");
+              const closeBtn = backdrop.querySelector("#dm-close-btn");
+              const copyBtn = backdrop.querySelector("#dm-copy-btn");
+              const shareBtn = backdrop.querySelector("#dm-share-btn");
+              const card = backdrop.querySelector(".dm-card");
+              const copyPayload = sourceText ? `${chosen.text}\n— ${sourceText}` : chosen.text;
+              let closing = false;
+
+              function getFocusable() {
+                return Array.from(card.querySelectorAll("button:not([disabled]), [href], [tabindex]:not([tabindex=\"-1\"])"));
+              }
+
+              function onKeyDown(e) {
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  closeModal();
+                  return;
+                }
+                if (e.key === "Tab") {
+                  const focusables = getFocusable();
+                  if (!focusables.length) return;
+                  const first = focusables[0];
+                  const last = focusables[focusables.length - 1];
+                  if (e.shiftKey) {
+                    if (document.activeElement === first || !card.contains(document.activeElement)) {
+                      e.preventDefault();
+                      last.focus();
+                    }
+                  } else if (document.activeElement === last || !card.contains(document.activeElement)) {
+                    e.preventDefault();
+                    first.focus();
+                  }
+                }
+              }
+
+              function onBackdropClick(e) {
+                if (e.target === backdrop) closeModal();
+              }
+
+              function closeModal() {
+                if (closing) return;
+                closing = true;
+                backdrop.classList.remove("is-open");
+                document.removeEventListener("keydown", onKeyDown, true);
+                backdrop.removeEventListener("click", onBackdropClick);
+                document.body.style.overflow = prevOverflow;
+                document.body.style.paddingRight = prevPaddingRight;
+                try {
+                  if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+                    previouslyFocused.focus({ preventScroll: true });
+                  }
+                } catch {}
+                const removeDelay = reduced ? 190 : 210;
+                window.setTimeout(() => {
+                  try {
+                    if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+                  } catch {}
+                }, removeDelay);
+              }
+
+              if (amenBtn) amenBtn.addEventListener("click", closeModal);
+              if (closeBtn) closeBtn.addEventListener("click", closeModal);
+              if (copyBtn) {
+                copyBtn.addEventListener("click", () => {
+                  copyDailyText(copyPayload).then((ok) => {
+                    if (ok) showToast("تم النسخ");
+                  });
+                });
+              }
+              if (shareBtn) {
+                shareBtn.addEventListener("click", () => {
+                  const siteUrl = window.location.origin + window.location.pathname;
+                  if (navigator.share && typeof navigator.share === "function") {
+                    navigator.share({ text: copyPayload, url: siteUrl }).catch((err) => {
+                      if (err && err.name === "AbortError") return;
+                      copyDailyText(`${copyPayload}\n${siteUrl}`).then((ok) => {
+                        if (ok) showToast("تم النسخ");
+                      });
+                    });
+                  } else {
+                    copyDailyText(`${copyPayload}\n${siteUrl}`).then((ok) => {
+                      if (ok) showToast("تم النسخ");
+                    });
+                  }
+                });
+              }
+
+              backdrop.addEventListener("click", onBackdropClick);
+              document.addEventListener("keydown", onKeyDown, true);
+
+              requestAnimationFrame(() => {
+                backdrop.classList.add("is-open");
+                if (amenBtn) {
+                  try { amenBtn.focus({ preventScroll: true }); } catch {}
+                }
+              });
+            } catch {}
+          }, openDelay);
+        } catch {}
       }
 
       const LAZY_IMG_PX = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -3317,7 +3504,7 @@
             <section class="section has-pattern has-pattern-hex">
               <div class="container">
                 ${renderSectionHeader("الأقسام", "روابط للأعمال")}
-                ${renderCategoryTilesRow({ includeAboutExtras: true })}
+                ${renderCategoryTilesRow()}
               </div>
             </section>
 
@@ -3420,7 +3607,7 @@
         const chaptersToShow = (hasRealChapters ? book.chapters : DEFAULT_BOOK_CHAPTERS).map((ch) =>
           typeof ch === "string" ? { title: ch, children: [] } : { title: ch.title, children: Array.isArray(ch.children) ? ch.children : [] }
         );
-        const shortOverview = String(book.overview || "").trim().split(/\n\s*\n/)[0].trim();
+        const overviewParagraphs = String(book.overview || "").trim().split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
         const relatedLessons = DATA.explanationBooks.slice(0, 3).map((eb) => ({
           bookId: eb.id,
           video: eb.videos[0]
@@ -3461,11 +3648,10 @@
               <div class="container">
                 <div class="book-detail-layout">
                   <div class="book-detail-primary">
-                    ${renderVideoHTML(book.video, book.title, "reveal", book.seed, false)}
-                    ${shortOverview ? `
+                    ${overviewParagraphs.length ? `
                       <div class="reveal book-overview-box">
                         ${renderSectionHeader("", "نبذة عن الكتاب", true)}
-                        <p class="book-content-overview">${escHtml(shortOverview)}</p>
+                        ${overviewParagraphs.map((para) => `<p class="book-content-overview">${escHtml(para)}</p>`).join("")}
                       </div>` : ""}
                   </div>
                   <div class="book-detail-aside">
@@ -6152,8 +6338,7 @@
         refreshScrollMax();
         initSearch();
         initDrawer();
-        setDailyMessage();
-        setHijriDate();
+        initDailyMessageModal();
       }
 
       function boot() {
